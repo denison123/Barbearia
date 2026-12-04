@@ -1,0 +1,288 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #121212;
+    color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+}
+
+h2 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+input,
+button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    font-size: 1rem;
+}
+
+input {
+    background: #262626;
+    color: #fff;
+}
+
+button {
+    background: #d4af37;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+/* Grade de horas */
+.horas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.hora-check {
+    background: #262626;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #444;
+}
+
+.hora-check.ativa {
+    background: #1b3a28;
+    border-color: #2ecc71;
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+/* Tabela */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: #d4af37;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.AGUARDANDO_PAGAMENTO {
+    background: #f39c12;
+    color: #000;
+}
+
+.CONFIRMADO {
+    background: #2ecc71;
+    color: #000;
+}
+
+.FILA_ESPERA {
+    background: #3498db;
+    color: #fff;
+}
+
+.FILA_LIBERADA {
+    background: #9b59b6;
+    color: #fff;
+}
+
+.CANCELADO {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.btn-sm {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+.hora-check.passado {
+    background: #181818;
+    border-color: #2a2a2a;
+    color: #555;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.cal-header button {
+    padding: 5px 12px;
+    background: #262626;
+    color: #d4af37;
+    border: 1px solid #444;
+}
+
+.cal-dias-semana div {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: bold;
+    padding-bottom: 5px;
+}
+
+.cal-dia:hover {
+    border-color: #555;
+}
+
+.cal-dia.vazio {
+    background: transparent;
+    cursor: default;
+    border: none;
+}
+
+/* Dias identificados com agendamento/fila */
+.cal-dia.tem-agendamento {
+    background: #2c2511;
+    color: #fff;
+    border-color: #d4af37;
+    font-weight: bold;
+}
+
+.cal-dia.tem-agendamento::after {
+    content: attr(data-qtd);
+    display: block;
+    font-size: 0.65rem;
+    color: #d4af37;
+    margin-top: 2px;
+}
+
+/* Dia selecionado pelo barbeiro */
+.cal-dia.selecionado {
+    background: #d4af37 !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
+
+.cal-dia.selecionado::after {
+    color: #000 !important;
+}
+
+.filtro-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Calendário Visual Estendido */
+.cal-wrapper {
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.cal-header button {
+    padding: 6px 16px;
+    background: #262626;
+    color: #d4af37;
+    border: 1px solid #444;
+}
+
+.cal-mes-titulo {
+    font-weight: bold;
+    color: #d4af37;
+    text-transform: capitalize;
+    font-size: 1.1rem;
+}
+
+.cal-dias-semana,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.cal-dias-semana div {
+    font-size: 0.8rem;
+    color: #888;
+    font-weight: bold;
+    padding-bottom: 5px;
+}
+
+.cal-dia {
+    padding: 12px 6px;
+    border-radius: 6px;
+    background: #222;
+    color: #777;
+    font-size: 0.95rem;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+/* Estilos específicos do Calendário de Disponibilidade (Seção 1) */
+.cal-dia.passado-cal {
+    background: #181818;
+    color: #444;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    border-color: transparent;
+}
+
+.cal-dia.dia-aberto {
+    background: #1b3a28;
+    color: #2ecc71;
+    border-color: #2ecc71;
+    font-weight: bold;
+}
+
+.cal-dia.dia-aberto::after {
+    content: 'Aberto';
+    display: block;
+    font-size: 0.65rem;
+    color: #2ecc71;
+    margin-top: 2px;
+}

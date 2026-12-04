@@ -1,0 +1,391 @@
+        :root {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --gold: #d4af37;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --green: #2ecc71;
+            --orange: #e67e22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        header h1 {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 1.6rem;
+        }
+
+        header p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: grid;
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #2c2c2c;
+        }
+
+        h2 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-left: 3px solid var(--gold);
+            padding-left: 10px;
+        }
+
+        /* Portfólio */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .servico-item {
+            background: #262626;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .servico-item.selected {
+            border-color: var(--gold);
+            background: #2e2a1e;
+        }
+
+        .servico-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .preco {
+            color: var(--gold);
+        }
+
+        .servico-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Formulário e Horários */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #262626;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .slot {
+            padding: 10px 5px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: bold;
+            border: 1px solid #333;
+        }
+
+        .slot.DISPONIVEL {
+            background: #1b3a28;
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        .slot.OCUPADO {
+            background: #3a2718;
+            color: var(--orange);
+            border-color: var(--orange);
+        }
+
+        .slot.FECHADO {
+            background: #222;
+            color: #555;
+            cursor: not-allowed;
+        }
+
+        .slot.selected {
+            background: var(--gold) !important;
+            color: #000 !important;
+            border-color: #fff !important;
+        }
+
+        .slot small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: normal;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-fila {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        /* Mapa */
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Modal Pagamento */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 99;
+        }
+
+        .modal-content {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid var(--gold);
+        }
+
+        .pix-box {
+            background: #111;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+            color: var(--gold);
+            word-break: break-all;
+        }
+
+        .slot.PASSADO {
+            background: #1a1a1a;
+            color: #444;
+            border-color: #252525;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Calendário Virtual do Cliente */
+        .cal-wrapper {
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .cal-header button {
+            padding: 6px 14px;
+            background: #262626;
+            color: var(--gold);
+            border: 1px solid #444;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cal-mes-titulo {
+            font-weight: bold;
+            color: var(--gold);
+            text-transform: capitalize;
+            font-size: 1.05rem;
+        }
+
+        .cal-dias-semana,
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+        }
+
+        .cal-dias-semana div {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: bold;
+            padding-bottom: 4px;
+        }
+
+        .cal-dia {
+            padding: 10px 4px;
+            border-radius: 6px;
+            background: #202020;
+            color: #555;
+            font-size: 0.9rem;
+            cursor: not-allowed;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .cal-dia.vazio {
+            background: transparent;
+            border: none;
+        }
+
+        /* Dias disponibilizados pelo barbeiro */
+        .cal-dia.disponivel {
+            background: #1b3a28;
+            color: var(--green);
+            border-color: var(--green);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cal-dia.disponivel:hover {
+            opacity: 0.85;
+        }
+
+        .cal-dia.disponivel::after {
+            content: 'Aberto';
+            display: block;
+            font-size: 0.65rem;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
+        /* Dia selecionado pelo cliente */
+        .cal-dia.selecionado {
+            background: var(--gold) !important;
+            color: #000 !important;
+            border-color: #fff !important;
+        }
+
+        .cal-dia.selecionado::after {
+            color: #000 !important;
+        }
+
+        .slot.LOTADO {
+            background: #3a1818;
+            color: #e74c3c;
+            border-color: #e74c3c;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Botões de Redes Sociais e Contato */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .social-btn.whatsapp {
+            background: #1b3a28;
+            color: #2ecc71;
+            border-color: #2ecc71;
+        }
+
+        .social-btn.instagram {
+            background: #331a29;
+            color: #e1306c;
+            border-color: #e1306c;
+        }
+
+        .social-btn.facebook {
+            background: #192638;
+            color: #4285f4;
+            border-color: #4285f4;
+        }

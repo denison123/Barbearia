@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Style - Agendamento</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>BARBEARIA 115</h1>
+        <p>Escolha seu serviço, selecione o horário e garanta seu corte</p>
+    </header>
+
+    <div class="container">
+        <!-- 1. Portfólio -->
+        <div class="card">
+            <h2>1. Nossos Serviços</h2>
+            <div class="servicos-grid" id="lista-servicos">Carregando serviços...</div>
+        </div>
+
+        <!-- 2. Agendamento -->
+        <div class="card">
+            <h2>2. Data e Horário</h2>
+            <label>Selecione um dia disponível no calendário:</label>
+
+            <div class="cal-wrapper">
+                <div class="cal-header">
+                    <button type="button" onclick="mudarMesCliente(-1)">◀</button>
+                    <span class="cal-mes-titulo" id="cal-mes-cliente"></span>
+                    <button type="button" onclick="mudarMesCliente(1)">▶</button>
+                </div>
+                <div class="cal-dias-semana">
+                    <div>Dom</div>
+                    <div>Seg</div>
+                    <div>Ter</div>
+                    <div>Qua</div>
+                    <div>Qui</div>
+                    <div>Sex</div>
+                    <div>Sáb</div>
+                </div>
+                <div class="cal-grid" id="cal-grid-cliente"></div>
+            </div>
+
+            <div id="area-horarios" style="display: none;">
+                <div id="legenda"
+                    style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.8;">
+                    Horários para <b id="label-dia-escolhido" style="color: var(--gold);"></b>:<br>
+                    🟢 Livre (Pagar agora) &nbsp;|&nbsp; 🟠 Ocupado (Fila de Espera) &nbsp;|&nbsp; 🔴 Fila Lotada (Máx.
+                    2 pessoas)
+                </div>
+                <div class="horarios-grid" id="grade-horarios"></div>
+            </div>
+
+            <div id="dados-cliente"
+                style="display:none; margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+                <div class="form-group">
+                    <label>Seu Nome Completo:</label>
+                    <input type="text" id="cliente-nome" placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp (para notificação):</label>
+                    <input type="tel" id="cliente-tel" placeholder="(91) 99999-9999">
+                </div>
+                <button class="btn" id="btn-confirmar" onclick="enviarAgendamento()">Confirmar</button>
+            </div>
+        </div>
+
+        <!-- 3. Localização -->
+        <div class="card">
+            <h2>Onde Estamos</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">Pass José Chaves, 115 - Guamá, Belém
+                - PA</p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.5180348426843!2d-48.4570163!3d-1.4628245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48daf5b715bb1%3A0x94f4edb6cb4809ed!2sBarbearia%20115!5e0!3m2!1spt-BR!2sbr!4v1796308676511!5m2!1spt-BR!2sbr"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <!-- 4. Redes Sociais e Contato -->
+        <div class="card">
+            <h2>Redes Sociais e Contato</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 15px;">
+                Acompanhe nossos cortes, novidades ou fale diretamente com o barbeiro:
+            </p>
+            <div class="social-grid">
+                <a href="https://wa.me/5591999436343?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20a%20Barbearia%20115."
+                    target="_blank" class="social-btn whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                    </svg>
+                    WhatsApp Direto
+                </a>
+
+                <a href="https://www.instagram.com/drl_tecnologia?avpt=MW1kNnYxM2pjNHJrZw==" target="_blank" class="social-btn instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                    Instagram
+                </a>
+
+                <a href="https://www.facebook.com/share/1FZGEyLJS9/" target="_blank" class="social-btn facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+                    </svg>
+                    Facebook
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pagamento -->
+    <div class="modal" id="modal-pix">
+        <div class="modal-content">
+            <h2 style="border:none; padding:0;">Pagamento para Validação</h2>
+            <p style="font-size: 0.9rem; color: var(--muted); margin-top: 10px;">
+                Seu horário fica pré-reservado. Realize o PIX abaixo e envie o comprovante para o barbeiro validar seu
+                agendamento:
+            </p>
+            <div class="pix-box">CHAVE PIX: barbearia@pix.com.br</div>
+            <p id="resumo-pix" style="font-weight: bold; margin-bottom: 15px;"></p>
+            <button class="btn" onclick="fecharModal()">Entendi, já vou pagar</button>
+        </div>
+    </div>
+
+    <script>
+        let servicoSelecionado = null;
+        let dataSelecionada = null;
+        let horarioSelecionado = null;
+        let tipoAgendamento = 'NORMAL'; // NORMAL ou FILA
+
+        let diasDisponiveis = [];
+        let mesAtualCliente = new Date();
+
+        async function carregarServicos() {
+            const res = await fetch('/api/servicos');
+            const servicos = await res.json();
+            const container = document.getElementById('lista-servicos');
+            container.innerHTML = servicos.map(s => `
+        <div class="servico-item" onclick="selecionarServico(${s.id}, '${s.nome}', ${s.valor}, this)">
+            <div class="servico-header">
+                <span>${s.nome}</span>
+                <span class="preco">R$ ${Number(s.valor).toFixed(2)}</span>
+            </div>
+            <div class="servico-desc">${s.descricao || ''}</div>
+        </div>
+    `).join('');
+        }
+
+        function selecionarServico(id, nome, valor, el) {
+            document.querySelectorAll('.servico-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            servicoSelecionado = { id, nome, valor };
+        }
+
+        async function carregarDiasDisponiveis() {
+            const res = await fetch('/api/dias-disponiveis');
+            diasDisponiveis = await res.json();
+
+            // Seleciona automaticamente o primeiro dia disponível, se ainda nenhum foi clicado
+            if (!dataSelecionada && diasDisponiveis.length > 0) {
+                dataSelecionada = diasDisponiveis[0];
+                const [ano, mes] = dataSelecionada.split('-').map(Number);
+                mesAtualCliente = new Date(ano, mes - 1, 1);
+            }
+
+            renderizarCalendarioCliente();
+            if (dataSelecionada) {
+                carregarHorarios(dataSelecionada);
+            }
+        }
+
+        function mudarMesCliente(delta) {
+            mesAtualCliente.setMonth(mesAtualCliente.getMonth() + delta);
+            renderizarCalendarioCliente();
+        }
+
+        function renderizarCalendarioCliente() {
+            const ano = mesAtualCliente.getFullYear();
+            const mes = mesAtualCliente.getMonth();
+
+            const nomeMes = mesAtualCliente.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            document.getElementById('cal-mes-cliente').textContent = nomeMes;
+
+            const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+            const ultimoDiaMes = new Date(ano, mes + 1, 0).getDate();
+            const grid = document.getElementById('cal-grid-cliente');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                grid.innerHTML += `<div class="cal-dia vazio"></div>`;
+            }
+
+            for (let dia = 1; dia <= ultimoDiaMes; dia++) {
+                const dataStr = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                const aberto = diasDisponiveis.includes(dataStr);
+                const classes = ['cal-dia'];
+                if (aberto) classes.push('disponivel');
+                if (dataSelecionada === dataStr) classes.push('selecionado');
+
+                const onclickAttr = aberto ? `onclick="selecionarDiaCliente('${dataStr}')"` : '';
+                grid.innerHTML += `<div class="${classes.join(' ')}" ${onclickAttr}>${dia}</div>`;
+            }
+        }
+
+        function selecionarDiaCliente(dataStr) {
+            dataSelecionada = dataStr;
+            renderizarCalendarioCliente();
+            carregarHorarios(dataStr);
+        }
+
+        async function carregarHorarios(data) {
+            if (!data) return;
+            const res = await fetch(`/api/horarios/${data}`);
+            const grade = await res.json();
+
+            // Exibe horários Livres, com vaga na Fila (0/2 ou 1/2) ou Fila Lotada (2/2)
+            const horariosValidos = grade.filter(g => ['DISPONIVEL', 'OCUPADO', 'LOTADO'].includes(g.estado));
+
+            document.getElementById('area-horarios').style.display = 'block';
+            document.getElementById('label-dia-escolhido').textContent = data.split('-').reverse().join('/');
+            const container = document.getElementById('grade-horarios');
+
+            if (horariosValidos.length === 0) {
+                container.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">Nenhum horário disponível para este dia.</p>`;
+            } else {
+                container.innerHTML = horariosValidos.map(g => {
+                    let label = 'Livre';
+                    if (g.estado === 'OCUPADO') label = `Fila (${g.qtdFila}/2)`;
+                    else if (g.estado === 'LOTADO') label = 'Fila Lotada';
+
+                    return `
+                <div class="slot ${g.estado}" onclick="selecionarHorario('${g.hora}', '${g.estado}', this)">
+                    ${g.hora}
+                    <small>${label}</small>
+                </div>
+            `;
+                }).join('');
+            }
+            document.getElementById('dados-cliente').style.display = 'none';
+        }
+
+        function selecionarHorario(hora, estado, el) {
+            if (estado === 'FECHADO' || estado === 'PASSADO' || estado === 'LOTADO') return; // Bloqueia se fila estiver lotada
+            document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+            el.classList.add('selected');
+
+            horarioSelecionado = hora;
+            tipoAgendamento = estado === 'OCUPADO' ? 'FILA' : 'NORMAL';
+
+            const btn = document.getElementById('btn-confirmar');
+            if (tipoAgendamento === 'FILA') {
+                btn.textContent = 'Entrar na Fila de Espera (Sem pagar agora)';
+                btn.classList.add('btn-fila');
+            } else {
+                btn.textContent = 'Reservar e Ir para Pagamento';
+                btn.classList.remove('btn-fila');
+            }
+            document.getElementById('dados-cliente').style.display = 'block';
+        }
+
+        async function enviarAgendamento() {
+            if (!servicoSelecionado) return alert('Por favor, selecione um serviço no topo!');
+            if (!dataSelecionada || !horarioSelecionado) return alert('Selecione um dia e horário.');
+            const nome = document.getElementById('cliente-nome').value.trim();
+            const tel = document.getElementById('cliente-tel').value.trim();
+            if (!nome || !tel) return alert('Preencha seu nome e WhatsApp.');
+
+            const res = await fetch('/api/agendar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    cliente_nome: nome,
+                    cliente_telefone: tel,
+                    servico_id: servicoSelecionado.id,
+                    data_agendamento: dataSelecionada,
+                    hora_agendamento: horarioSelecionado,
+                    tipo: tipoAgendamento
+                })
+            });
+
+            const data = await res.json();
+            if (!res.ok) return alert(data.error || 'Erro ao realizar agendamento.');
+
+            if (tipoAgendamento === 'FILA') {
+                alert(data.message);
+                carregarHorarios(dataSelecionada);
+            } else {
+                document.getElementById('resumo-pix').textContent =
+                    `${servicoSelecionado.nome} - R$ ${Number(servicoSelecionado.valor).toFixed(2)} (${dataSelecionada.split('-').reverse().join('/')} às ${horarioSelecionado})`;
+                document.getElementById('modal-pix').style.display = 'flex';
+            }
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-pix').style.display = 'none';
+            carregarHorarios(dataSelecionada);
+        }
+
+        carregarServicos();
+        carregarDiasDisponiveis();
+    </script>
+</body>
+
+</html>

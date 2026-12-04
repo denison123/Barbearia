@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Barbeiro</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Tela de Login -->
+        <div id="login-box" class="card" style="max-width: 400px; margin: 80px auto; text-align: center;">
+            <h2>Acesso do Barbeiro</h2>
+            <input type="password" id="senha-admin" placeholder="Digite a senha"
+                style="width: 100%; margin-bottom: 15px;">
+            <button onclick="fazerLogin()" style="width: 100%;">Entrar</button>
+        </div>
+
+        <!-- Painel Principal -->
+        <div id="painel" style="display: none;">
+            <!-- Gestão de Dias e Horários -->
+            <div class="card">
+                <h2>1. Abrir Dias e Horários (08h às 22h)</h2>
+                <!-- Calendário Virtual para Seleção de Dias -->
+                <div class="cal-wrapper">
+                    <div class="cal-header">
+                        <button type="button" onclick="mudarMesDisp(-1)">◀</button>
+                        <span class="cal-mes-titulo" id="cal-mes-disp"></span>
+                        <button type="button" onclick="mudarMesDisp(1)">▶</button>
+                    </div>
+                    <div class="cal-dias-semana">
+                        <div>Dom</div>
+                        <div>Seg</div>
+                        <div>Ter</div>
+                        <div>Qua</div>
+                        <div>Qui</div>
+                        <div>Sex</div>
+                        <div>Sáb</div>
+                    </div>
+                    <div class="cal-grid" id="cal-grid-disp"></div>
+                </div>
+
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                    <span style="color: #d4af37; font-weight: bold;">
+                        Horários para: <span id="label-data-disp"></span>
+                    </span>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" onclick="marcarTodos(true)">Marcar Todos</button>
+                        <button type="button" onclick="marcarTodos(false)"
+                            style="background:#555; color:#fff;">Limpar</button>
+                    </div>
+                </div>
+
+                <div class="horas-grid" id="admin-horas"></div>
+                <button type="button" onclick="salvarDisponibilidade()" style="margin-top: 10px;">Salvar Horários deste
+                    Dia</button>
+            </div>
+
+            <!-- Lista de Agendamentos e Fila -->
+            <div class="card">
+                <h2>2. Agendamentos e Fila de Espera</h2>
+
+                <!-- Calendário Visual com Dias Identificados -->
+                <div class="cal-wrapper">
+                    <div class="cal-header">
+                        <button onclick="mudarMes(-1)">◀</button>
+                        <span class="cal-mes-titulo" id="cal-mes-titulo"></span>
+                        <button onclick="mudarMes(1)">▶</button>
+                    </div>
+                    <div class="cal-dias-semana">
+                        <div>Dom</div>
+                        <div>Seg</div>
+                        <div>Ter</div>
+                        <div>Qua</div>
+                        <div>Qui</div>
+                        <div>Sex</div>
+                        <div>Sáb</div>
+                    </div>
+                    <div class="cal-grid" id="cal-grid"></div>
+                </div>
+
+                <div class="filtro-info">
+                    <span id="titulo-lista-dia" style="color: #d4af37; font-weight: bold;">Selecione um dia no
+                        calendário acima</span>
+                    <button class="btn-sm" style="background:#333; color:#fff;" onclick="filtrarPorDia(null)">Mostrar
+                        Todos os Dias</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Horário</th>
+                                <th>Cliente</th>
+                                <th>Serviço</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-agendamentos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let senhaSalva = '';
+        let dataDispSelecionada = new Date().toISOString().split('T')[0];
+        let mesDispAtual = new Date();
+        let diasJaAbertos = [];
+
+        // Atualize o fazerLogin() para chamar carregarCalendarioDisponibilidade() no lugar de carregarHorasDia()
+        async function fazerLogin() {
+            const senha = document.getElementById('senha-admin').value;
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ senha })
+            });
+            if (res.ok) {
+                senhaSalva = senha;
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('painel').style.display = 'block';
+                carregarCalendarioDisponibilidade();
+                carregarAgendamentos();
+            } else {
+                alert('Senha incorreta!');
+            }
+        }
+
+        async function carregarCalendarioDisponibilidade() {
+            try {
+                const res = await fetch('/api/dias-disponiveis');
+                if (res.ok) diasJaAbertos = await res.json();
+            } catch (e) {
+                console.error('Erro ao buscar dias abertos:', e);
+            }
+            renderizarCalendarioDisp();
+            carregarHorasDia();
+        }
+
+        function mudarMesDisp(delta) {
+            mesDispAtual.setMonth(mesDispAtual.getMonth() + delta);
+            renderizarCalendarioDisp();
+        }
+
+        function renderizarCalendarioDisp() {
+            const ano = mesDispAtual.getFullYear();
+            const mes = mesDispAtual.getMonth();
+
+            const nomeMes = mesDispAtual.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            document.getElementById('cal-mes-disp').textContent = nomeMes;
+
+            const hojeStr = new Date().toISOString().split('T')[0];
+            const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+            const ultimoDiaMes = new Date(ano, mes + 1, 0).getDate();
+            const grid = document.getElementById('cal-grid-disp');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                grid.innerHTML += `<div class="cal-dia vazio"></div>`;
+            }
+
+            for (let dia = 1; dia <= ultimoDiaMes; dia++) {
+                const dataStr = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                const passado = dataStr < hojeStr;
+                const aberto = diasJaAbertos.includes(dataStr);
+
+                const classes = ['cal-dia'];
+                if (passado) classes.push('passado-cal');
+                else if (aberto) classes.push('dia-aberto');
+
+                if (dataDispSelecionada === dataStr) classes.push('selecionado');
+
+                const onclickAttr = passado ? '' : `onclick="selecionarDiaDisp('${dataStr}')"`;
+                grid.innerHTML += `<div class="${classes.join(' ')}" ${onclickAttr}>${dia}</div>`;
+            }
+        }
+
+        function selecionarDiaDisp(dataStr) {
+            dataDispSelecionada = dataStr;
+            renderizarCalendarioDisp();
+            carregarHorasDia();
+        }
+
+        async function carregarHorasDia() {
+            document.getElementById('label-data-disp').textContent = dataDispSelecionada.split('-').reverse().join('/');
+            let grade = [];
+            try {
+                const res = await fetch(`/api/horarios/${dataDispSelecionada}`);
+                if (res.ok) grade = await res.json();
+            } catch (e) {
+                console.error('Erro ao buscar horários:', e);
+            }
+
+            if (!Array.isArray(grade) || grade.length === 0) {
+                for (let h = 8; h <= 22; h++) {
+                    grade.push({ hora: `${String(h).padStart(2, '0')}:00`, estado: 'FECHADO' });
+                }
+            }
+
+            const container = document.getElementById('admin-horas');
+            container.innerHTML = grade.map(g => {
+                if (g.estado === 'PASSADO') {
+                    return `<div class="hora-check passado" data-hora="${g.hora}" title="Horário já passou">${g.hora}</div>`;
+                }
+                const ativo = g.estado !== 'FECHADO' ? 'ativa' : '';
+                return `<div class="hora-check ${ativo}" data-hora="${g.hora}" onclick="this.classList.toggle('ativa')">${g.hora}</div>`;
+            }).join('');
+        }
+
+        function marcarTodos(estado) {
+            // Marca ou desmarca apenas os horários que ainda não passaram
+            document.querySelectorAll('.hora-check:not(.passado)').forEach(el => {
+                if (estado) {
+                    el.classList.add('ativa');
+                } else {
+                    el.classList.remove('ativa');
+                }
+            });
+        }
+
+        async function salvarDisponibilidade() {
+            const horarios = Array.from(document.querySelectorAll('.hora-check.ativa')).map(el => el.dataset.hora);
+            const res = await fetch('/api/admin/disponibilidade', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-admin-password': senhaSalva },
+                body: JSON.stringify({ data: dataDispSelecionada, horarios })
+            });
+            const r = await res.json();
+            alert(r.message);
+            // Atualiza o calendário para pintar/despintar o dia salvo como "Aberto"
+            carregarCalendarioDisponibilidade();
+        }
+
+        let todosAgendamentos = [];
+        let diaFiltroSelecionado = new Date().toISOString().split('T')[0]; // Inicia selecionando hoje
+        let mesCalendarioAtual = new Date();
+
+        async function carregarAgendamentos() {
+            const res = await fetch('/api/admin/agendamentos', {
+                headers: { 'x-admin-password': senhaSalva }
+            });
+            todosAgendamentos = await res.json();
+            renderizarCalendario();
+            renderizarTabelaAgendamentos();
+        }
+
+        function mudarMes(delta) {
+            mesCalendarioAtual.setMonth(mesCalendarioAtual.getMonth() + delta);
+            renderizarCalendario();
+        }
+
+        function renderizarCalendario() {
+            const ano = mesCalendarioAtual.getFullYear();
+            const mes = mesCalendarioAtual.getMonth();
+
+            const nomeMes = mesCalendarioAtual.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            document.getElementById('cal-mes-titulo').textContent = nomeMes;
+
+            // Conta quantos agendamentos existem por dia (YYYY-MM-DD)
+            const contagemPorDia = {};
+            todosAgendamentos.forEach(a => {
+                const dataISO = a.data_agendamento.split('T')[0];
+                contagemPorDia[dataISO] = (contagemPorDia[dataISO] || 0) + 1;
+            });
+
+            const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+            const ultimoDiaMes = new Date(ano, mes + 1, 0).getDate();
+            const grid = document.getElementById('cal-grid');
+            grid.innerHTML = '';
+
+            // Espaços vazios antes do dia 1
+            for (let i = 0; i < primeiroDiaSemana; i++) {
+                grid.innerHTML += `<div class="cal-dia vazio"></div>`;
+            }
+
+            // Dias do mês
+            for (let dia = 1; dia <= ultimoDiaMes; dia++) {
+                const dataStr = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                const qtd = contagemPorDia[dataStr] || 0;
+                const classes = ['cal-dia'];
+                if (qtd > 0) classes.push('tem-agendamento');
+                if (diaFiltroSelecionado === dataStr) classes.push('selecionado');
+
+                const attrQtd = qtd > 0 ? `data-qtd="${qtd} ag."` : '';
+                grid.innerHTML += `
+            <div class="${classes.join(' ')}" ${attrQtd} onclick="filtrarPorDia('${dataStr}')">
+                ${dia}
+            </div>
+        `;
+            }
+        }
+
+        function filtrarPorDia(dataStr) {
+            diaFiltroSelecionado = dataStr;
+            renderizarCalendario();
+            renderizarTabelaAgendamentos();
+        }
+
+        function renderizarTabelaAgendamentos() {
+            const tbody = document.getElementById('lista-agendamentos');
+            const titulo = document.getElementById('titulo-lista-dia');
+
+            let filtrados = todosAgendamentos;
+            if (diaFiltroSelecionado) {
+                const dataFmt = diaFiltroSelecionado.split('-').reverse().join('/');
+                titulo.textContent = `Agendamentos do dia: ${dataFmt}`;
+                filtrados = todosAgendamentos.filter(a => a.data_agendamento.split('T')[0] === diaFiltroSelecionado);
+            } else {
+                titulo.textContent = 'Todos os agendamentos cadastrados';
+            }
+
+            if (filtrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888; padding:20px;">Nenhum agendamento ou fila de espera para este dia.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtrados.map(a => {
+                // Dentro do filtrados.map(a => { ... }) no admin.html:
+                let labelStatus = a.status.replace('_', ' ');
+                if (a.status === 'FILA_ESPERA') {
+                    const mesmaFila = todosAgendamentos
+                        .filter(item => item.data_agendamento === a.data_agendamento && item.hora_agendamento === a.hora_agendamento && item.status === 'FILA_ESPERA')
+                        .sort((x, y) => x.id - y.id);
+                    const pos = mesmaFila.findIndex(item => item.id === a.id) + 1;
+                    labelStatus = `FILA ESPERA (${pos}º)`;
+                }
+                const dataFmt = a.data_agendamento.split('T')[0].split('-').reverse().join('/');
+                const horaFmt = a.hora_agendamento.slice(0, 5);
+                const telLimpo = a.cliente_telefone.replace(/\D/g, '');
+                const msgZap = encodeURIComponent(`Olá ${a.cliente_nome}! O horário de ${horaFmt} no dia ${dataFmt} ficou disponível na Barbearia! Faça o PIX para confirmar seu agendamento.`);
+
+                return `
+            <tr>
+                <td>${diaFiltroSelecionado ? `<b>${horaFmt}</b>` : `${dataFmt} às <b>${horaFmt}</b>`}</td>
+                <td>${a.cliente_nome}<br><small>${a.cliente_telefone}</small></td>
+                <td>${a.servico_nome} (R$ ${a.valor})</td>
+                <td><span class="badge ${a.status}">${labelStatus}</span></td>
+                <td>
+                    ${a.status !== 'CONFIRMADO' ? `<button class="btn-sm" style="background:#2ecc71" onclick="mudarStatus(${a.id}, 'CONFIRMADO')">Validar Pgto</button>` : ''}
+                    ${a.status === 'FILA_ESPERA' ? `<a href="https://wa.me/55${telLimpo}?text=${msgZap}" target="_blank" onclick="mudarStatus(${a.id}, 'FILA_LIBERADA')"><button class="btn-sm" style="background:#9b59b6; color:#fff;">Notificar Vaga (WhatsApp)</button></a>` : ''}
+                    ${a.status !== 'CANCELADO' ? `<button class="btn-sm" style="background:#e74c3c; color:#fff;" onclick="mudarStatus(${a.id}, 'CANCELADO')">Cancelar</button>` : ''}
+                </td>
+            </tr>
+        `;
+            }).join('');
+        }
+
+        async function mudarStatus(id, status) {
+            const res = await fetch(`/api/admin/agendamentos/${id}/status`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'x-admin-password': senhaSalva },
+                body: JSON.stringify({ status })
+            });
+            const dados = await res.json();
+
+            if (dados.alertas && dados.alertas.length > 0) {
+                dados.alertas.forEach(a => {
+                    if (confirm(`O cliente ${a.cliente} não possui WhatsApp (${a.motivo}). Deseja enviar a notificação por SMS agora?`)) {
+                        window.open(a.sms, '_blank');
+                    }
+                });
+            }
+            carregarAgendamentos();
+        }
+    </script>
+</body>
+
+</html>
