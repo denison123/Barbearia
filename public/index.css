@@ -1,391 +1,810 @@
-        :root {
-            --bg: #121212;
-            --card: #1e1e1e;
-            --gold: #d4af37;
-            --text: #f5f5f5;
-            --muted: #a0a0a0;
-            --green: #2ecc71;
-            --orange: #e67e22;
-        }
+:root {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --gold: #d4af37;
+    --text: #f5f5f5;
+    --muted: #a0a0a0;
+    --green: #2ecc71;
+    --orange: #e67e22;
+    --red: #e74c3c;
+}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', sans-serif;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            padding-bottom: 40px;
-        }
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+}
 
-        header {
-            background: #000;
-            padding: 20px;
-            text-align: center;
-            border-bottom: 2px solid var(--gold);
-        }
+header {
+    width: 100%;
+    background: #000;
+    padding: 24px 15px;
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+}
 
-        header h1 {
-            color: var(--gold);
-            letter-spacing: 2px;
-            font-size: 1.6rem;
-        }
+header h1 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 1.7rem;
+}
 
-        header p {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
+header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
 
-        .container {
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 0 15px;
-            display: grid;
-            gap: 25px;
-        }
+/* Botões de Redes Sociais e Localização no Topo */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
 
-        .card {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #2c2c2c;
-        }
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
 
-        h2 {
-            color: var(--gold);
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-            border-left: 3px solid var(--gold);
-            padding-left: 10px;
-        }
+.social-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
 
-        /* Portfólio */
-        .servicos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-        }
+.social-btn.whatsapp {
+    background: #1b3a28;
+    color: var(--green);
+    border-color: var(--green);
+}
 
-        .servico-item {
-            background: #262626;
-            padding: 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.2s;
-        }
+.social-btn.instagram {
+    background: #331a29;
+    color: #e1306c;
+    border-color: #e1306c;
+}
 
-        .servico-item.selected {
-            border-color: var(--gold);
-            background: #2e2a1e;
-        }
+.social-btn.facebook {
+    background: #192638;
+    color: #4285f4;
+    border-color: #4285f4;
+}
 
-        .servico-header {
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
+.social-btn.localizacao {
+    background: #2e2814;
+    color: var(--gold);
+    border-color: var(--gold);
+}
 
-        .preco {
-            color: var(--gold);
-        }
+.pin-icon {
+    font-size: 1rem;
+    line-height: 1;
+}
 
-        .servico-desc {
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    overflow-x: hidden;
+}
 
-        /* Formulário e Horários */
-        .form-group {
-            margin-bottom: 15px;
-        }
+.card {
+    width: 100%;
+    min-width: 0;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #2c2c2c;
+    overflow: hidden;
+}
 
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
+h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-left: 3px solid var(--gold);
+    padding-left: 10px;
+}
 
-        input[type="text"],
-        input[type="tel"],
-        input[type="date"] {
-            width: 100%;
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid #444;
-            background: #262626;
-            color: #fff;
-            font-size: 1rem;
-        }
+/* 1. Serviços (3 por linha no desktop, nova linha automática) */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
 
-        .horarios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
-            gap: 10px;
-            margin-top: 10px;
-        }
+@media (max-width: 720px) {
+    .servicos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
-        .slot {
-            padding: 10px 5px;
-            text-align: center;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            font-weight: bold;
-            border: 1px solid #333;
-        }
+@media (max-width: 460px) {
+    .servicos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 
-        .slot.DISPONIVEL {
-            background: #1b3a28;
-            color: var(--green);
-            border-color: var(--green);
-        }
+.servico-item {
+    min-width: 0;
+    background: #262626;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: break-word;
+}
 
-        .slot.OCUPADO {
-            background: #3a2718;
-            color: var(--orange);
-            border-color: var(--orange);
-        }
+.servico-item:hover {
+    border-color: #555;
+}
 
-        .slot.FECHADO {
-            background: #222;
-            color: #555;
-            cursor: not-allowed;
-        }
+.servico-item.selecionado {
+    border-color: var(--gold);
+    background: #2e2a1e;
+}
 
-        .slot.selected {
-            background: var(--gold) !important;
-            color: #000 !important;
-            border-color: #fff !important;
-        }
+.servico-item strong {
+    color: var(--text);
+    font-size: 1rem;
+}
 
-        .slot small {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: normal;
-        }
+.servico-item span {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
 
-        .btn {
-            width: 100%;
-            padding: 14px;
-            background: var(--gold);
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-top: 10px;
-        }
+/* 2. Calendário Virtual do Cliente */
+.cal-wrapper {
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
 
-        .btn:hover {
-            opacity: 0.9;
-        }
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
 
-        .btn-fila {
-            background: var(--orange);
-            color: #fff;
-        }
+.cal-header button {
+    padding: 6px 14px;
+    background: #262626;
+    color: var(--gold);
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    flex-shrink: 0;
+}
 
-        /* Mapa */
-        iframe {
-            width: 100%;
-            height: 250px;
-            border: 0;
-            border-radius: 8px;
-        }
+.cal-header button:hover {
+    background: #333;
+}
 
-        /* Modal Pagamento */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 99;
-        }
+.cal-mes-titulo {
+    font-weight: bold;
+    color: var(--gold);
+    text-transform: capitalize;
+    font-size: 1.05rem;
+    text-align: center;
+}
 
-        .modal-content {
-            background: var(--card);
-            padding: 25px;
-            border-radius: 10px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            border: 1px solid var(--gold);
-        }
+.cal-dias-semana,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    text-align: center;
+    width: 100%;
+}
 
-        .pix-box {
-            background: #111;
-            padding: 12px;
-            border-radius: 6px;
-            margin: 15px 0;
-            font-family: monospace;
-            color: var(--gold);
-            word-break: break-all;
-        }
+.cal-dias-semana div {
+    min-width: 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: bold;
+    padding-bottom: 4px;
+}
 
-        .slot.PASSADO {
-            background: #1a1a1a;
-            color: #444;
-            border-color: #252525;
-            cursor: not-allowed;
-            text-decoration: line-through;
-        }
+.cal-dia {
+    min-width: 0;
+    padding: 10px 4px;
+    border-radius: 6px;
+    background: #202020;
+    color: #555;
+    font-size: 0.9rem;
+    cursor: not-allowed;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
 
-        /* Calendário Virtual do Cliente */
-        .cal-wrapper {
-            background: #181818;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-            width: 100%;
-        }
+.cal-dia.vazio {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
 
-        .cal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
+.cal-dia.disponivel {
+    background: #1b3a28;
+    color: var(--green);
+    border-color: var(--green);
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .cal-header button {
-            padding: 6px 14px;
-            background: #262626;
-            color: var(--gold);
-            border: 1px solid #444;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
+.cal-dia.disponivel:hover {
+    opacity: 0.85;
+}
 
-        .cal-mes-titulo {
-            font-weight: bold;
-            color: var(--gold);
-            text-transform: capitalize;
-            font-size: 1.05rem;
-        }
+.cal-dia.disponivel::after {
+    content: 'Aberto';
+    display: block;
+    font-size: 0.65rem;
+    font-weight: normal;
+    margin-top: 2px;
+}
 
-        .cal-dias-semana,
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            text-align: center;
-        }
+.cal-dia.selecionado {
+    background: var(--gold) !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
 
-        .cal-dias-semana div {
-            font-size: 0.75rem;
-            color: var(--muted);
-            font-weight: bold;
-            padding-bottom: 4px;
-        }
+.cal-dia.selecionado::after {
+    color: #000 !important;
+}
 
-        .cal-dia {
-            padding: 10px 4px;
-            border-radius: 6px;
-            background: #202020;
-            color: #555;
-            font-size: 0.9rem;
-            cursor: not-allowed;
-            border: 1px solid transparent;
-            transition: 0.2s;
-        }
+/* Legenda dos Horários */
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
 
-        .cal-dia.vazio {
-            background: transparent;
-            border: none;
-        }
+.legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
 
-        /* Dias disponibilizados pelo barbeiro */
-        .cal-dia.disponivel {
-            background: #1b3a28;
-            color: var(--green);
-            border-color: var(--green);
-            font-weight: bold;
-            cursor: pointer;
-        }
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
 
-        .cal-dia.disponivel:hover {
-            opacity: 0.85;
-        }
+/* Grade de Horários */
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%;
+}
 
-        .cal-dia.disponivel::after {
-            content: 'Aberto';
-            display: block;
-            font-size: 0.65rem;
-            font-weight: normal;
-            margin-top: 2px;
-        }
+.hora-btn {
+    min-width: 0;
+    padding: 10px 6px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border: 1px solid #333;
+    transition: 0.2s;
+}
 
-        /* Dia selecionado pelo cliente */
-        .cal-dia.selecionado {
-            background: var(--gold) !important;
-            color: #000 !important;
-            border-color: #fff !important;
-        }
+.hora-btn small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: normal;
+    margin-top: 2px;
+}
 
-        .cal-dia.selecionado::after {
-            color: #000 !important;
-        }
+.hora-btn.disp {
+    background: #1b3a28;
+    color: var(--green);
+    border-color: var(--green);
+    cursor: pointer;
+}
 
-        .slot.LOTADO {
-            background: #3a1818;
-            color: #e74c3c;
-            border-color: #e74c3c;
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
+.hora-btn.disp:hover {
+    opacity: 0.85;
+}
 
-        /* Botões de Redes Sociais e Contato */
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-        }
+.hora-btn.ocup {
+    background: #3a2718;
+    color: var(--orange);
+    border-color: var(--orange);
+    cursor: pointer;
+}
 
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 12px 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: 0.2s;
-            border: 1px solid transparent;
-        }
+.hora-btn.ocup:hover {
+    opacity: 0.85;
+}
 
-        .social-btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.9;
-        }
+.hora-btn.fech {
+    background: #222;
+    color: #666;
+    border-color: #2e2e2e;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
 
-        .social-btn.whatsapp {
-            background: #1b3a28;
-            color: #2ecc71;
-            border-color: #2ecc71;
-        }
+.hora-btn.selecionado {
+    background: var(--gold) !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
 
-        .social-btn.instagram {
-            background: #331a29;
-            color: #e1306c;
-            border-color: #e1306c;
-        }
+/* 3. Formulário do Cliente */
+.form-group {
+    margin-bottom: 14px;
+}
 
-        .social-btn.facebook {
-            background: #192638;
-            color: #4285f4;
-            border-color: #4285f4;
-        }
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #262626;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Resultado / PIX */
+.pix-box {
+    background: #141414;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px dashed var(--gold);
+    color: var(--text);
+}
+
+.pix-box code {
+    color: var(--gold);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Vitrine / Galeria em Linha Única */
+.galeria-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.galeria-subtitulo {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.galeria-controles {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.galeria-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: #262626;
+    color: var(--gold);
+    border: 1px solid #444;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.galeria-nav-btn:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+}
+
+.galeria-track-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 8px 0 12px;
+}
+
+.galeria-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    cursor: grab;
+    user-select: none;
+    padding: 6px 6px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #444 #181818;
+}
+
+.galeria-track.arrastando {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.galeria-track::-webkit-scrollbar {
+    height: 7px;
+}
+
+.galeria-track::-webkit-scrollbar-track {
+    background: #181818;
+    border-radius: 6px;
+}
+
+.galeria-track::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 6px;
+}
+
+.galeria-track::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+.galeria-card {
+    flex: 0 0 180px;
+    max-width: 180px;
+    background: #242424;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex-basis 0.25s ease, max-width 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.galeria-card:hover {
+    border-color: #666;
+}
+
+.galeria-card.em-destaque {
+    flex: 0 0 220px;
+    max-width: 220px;
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+    z-index: 2;
+}
+
+.galeria-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #161616;
+    overflow: hidden;
+}
+
+.galeria-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.galeria-card.em-destaque .galeria-img-wrap img {
+    transform: scale(1.06);
+}
+
+.galeria-info {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.galeria-info strong {
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+.galeria-info span {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Painel de Destaque Próximo */
+.galeria-destaque-box {
+    margin-top: 14px;
+    background: #171717;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+@media (max-width: 640px) {
+    .galeria-destaque-box {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .galeria-card {
+        flex: 0 0 155px;
+        max-width: 155px;
+    }
+
+    .galeria-card.em-destaque {
+        flex: 0 0 185px;
+        max-width: 185px;
+    }
+}
+
+.galeria-destaque-img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #0e0e0e;
+    border: 1px solid #333;
+}
+
+.galeria-destaque-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.08);
+    transition: transform 0.3s ease;
+}
+
+.galeria-destaque-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.destaque-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: bold;
+    background: #2e2814;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.galeria-destaque-info h3 {
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.galeria-destaque-info p {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.galeria-destaque-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.btn-ampliar-tela {
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-fechar-destaque {
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: #262626;
+    color: #ccc;
+    border: 1px solid #444;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Lightbox / Modal de Ampliação */
+.foto-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.foto-modal.aberto {
+    display: flex;
+}
+
+.foto-modal-conteudo {
+    position: relative;
+    max-width: 680px;
+    width: 100%;
+    background: #1b1b1b;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.foto-modal-conteudo img {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: #0d0d0d;
+}
+
+.foto-modal-fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border: 1px solid #555;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.foto-modal-legenda {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.foto-modal-legenda strong {
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.foto-modal-legenda span {
+    color: var(--gold);
+    font-size: 0.88rem;
+    font-weight: bold;
+}
+
+/* Mapa de Localização */
+.mapa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mapa-link-externo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    background: #2e2814;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.mapa-link-externo:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.mapa-wrap {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+    background: #181818;
+}
+
+.mapa-wrap iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 300px;
+    border: 0;
+}
